@@ -1,5 +1,4 @@
 def selection_sort(hooks):
-    """Сортировка выбором по координате (hooks[i] = [метка, координата])."""
     n = len(hooks)
     for i in range(n):
         m = i
@@ -9,8 +8,6 @@ def selection_sort(hooks):
         hooks[i], hooks[m] = hooks[m], hooks[i]
     return hooks
 def fits(coords, d, k):
-    """Можно ли расставить k картин с промежутком не меньше d.
-    Жадно: от крайнего левого крючка берём первый подходящий."""
     count, prev = 1, coords[0]
     for c in coords[1:]:
         if c - prev >= d:
@@ -21,7 +18,10 @@ def fits(coords, d, k):
     return count >= k
 def main():
     n, k = map(int, input().split())
-    hooks = [[input().split()[0], int(input().split()[1])] for _ in range(n)]
+    hooks = []
+    for _ in range(n):
+        parts = input().split()
+        hooks.append([parts[0], int(parts[1])])
     hooks = selection_sort(hooks)
     coords = [x for _, x in hooks]
     # Бинарный поиск по ответу: low проходит проверку, high — нет
