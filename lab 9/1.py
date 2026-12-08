@@ -98,12 +98,4 @@ def main():
     if result['first_loud'] is not None:
         print(f"Первая громкая секунда: {result['first_loud']}")
         print(f"Последняя громкая секунда: {result['last_loud']}")
-        print(f"Самый длинный фрагмент: {result['longest_fragment_start']}-{result['longest_fragment_end']}")
-        print(f"Эквивалентный уровень фрагмента: {result['eq_level_fragment']:.1f} дБ")
-    else:
-        print("Первая громкая секунда: нет")
-        print("Последняя громкая секунда: нет")
-        print("Самый длинный фрагмент: нет")
-        print("Эквивалентный уровень фрагмента: нет")
-if __name__ == "__main__":
-    main()
+        print(f"Самый д
