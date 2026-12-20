@@ -1,18 +1,18 @@
 import math
 def analyze(levels, threshold):
     # Инициализация переменных
-    min_level = levels[0]
-    max_level = levels[0]
+    min_level = levels[0] #самый тихий уровень за всю запись
+    max_level = levels[0] #самый громкий уровень за всю запись
     total_q = 0.0
-    loud_seconds_count = 0
+    loud_seconds_count = 0 #сколько всего громких секунд
     first_loud = None
     last_loud = None
-    current_fragment_start = None
-    longest_fragment_start = None
+    current_fragment_start = None #номер секунды, где начался незакрытый громкий фрагмент
+    longest_fragment_start = None #где начинается самый длинный найденный фрагмент
     longest_fragment_end = None
     longest_fragment_length = 0
-    current_fragment_q_sum = 0.0
-    best_fragment_q_sum = 0.0
+    current_fragment_q_sum = 0.0 #сумма мощностей секунд внутри текущего фрагмента (для его эквивалентного уровня)
+    best_fragment_q_sum = 0.0 #сумма мощностей внутри него (для эквивалентного уровня фрагмента)
     n = len(levels)
     for i, level in enumerate(levels):
         # Расчёт q для текущей секунды
@@ -43,16 +43,16 @@ def analyze(levels, threshold):
             # Конец текущего громкого фрагмента
             if current_fragment_start is not None:
                 current_length = i - current_fragment_start
-                # Обновление самого длинного фрагмента, если нужно
+                # Обновление самого длинного фрагмента, если нужно, если текущий фрагмент строго длиннее — обновляем все четыре поля, включая сумму мощностей
                 if current_length > longest_fragment_length:
                     longest_fragment_length = current_length
                     longest_fragment_start = current_fragment_start
                     longest_fragment_end = i - 1
                     best_fragment_q_sum = current_fragment_q_sum
-                # Сброс текущего фрагмента
+                # Сброс текущего фрагмента, Теперь следующая громкая секунда снова откроет новый фрагмент. Если тихая секунда пришла, когда фрагмента не было - ничего не делаем
                 current_fragment_start = None
                 current_fragment_q_sum = 0.0
-    # Обработка фрагмента, который доходит до конца записи
+    # Обработка фрагмента, который доходит до конца записи, если запись кончается на громкой секунде, фрагмент внутри цикла так и не закроется - тихой секунды, которая его «обрежет», просто не случится.
     if current_fragment_start is not None:
         current_length = n - current_fragment_start
         if current_length > longest_fragment_length:
@@ -98,4 +98,7 @@ def main():
     if result['first_loud'] is not None:
         print(f"Первая громкая секунда: {result['first_loud']}")
         print(f"Последняя громкая секунда: {result['last_loud']}")
-        print(f"Самый д
+        print(f"Самый длинный фрагмент: нет")
+        print("Эквивалентный уровень фрагмента: нет")
+if __name__ == "__main__":
+    main()
